@@ -13,21 +13,21 @@ async function Year() {
 }
 
 const social =
-  "grid size-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent/70 hover:text-text";
+  "grid size-10 place-items-center border border-line text-muted transition-colors duration-300 hover:border-white hover:bg-white hover:text-black";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-bg-raised/40 print:hidden">
+    <footer className="relative border-t border-line bg-black/85 print:hidden">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_auto] md:items-start">
         <div>
-          <p className="font-display text-xl font-semibold tracking-tight">{PROFILE.name}</p>
+          <p className="text-xl font-extrabold uppercase tracking-[-0.03em]">{PROFILE.name}</p>
           <p className="mt-1 text-sm text-muted">
             {PROFILE.title} · {PROFILE.location}
           </p>
           <a
             href={SITE.resumePdf}
             download={SITE.resumeFileName}
-            className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent-soft transition-colors hover:text-text"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-text"
           >
             <Download size={16} aria-hidden="true" />
             Download resume (PDF)

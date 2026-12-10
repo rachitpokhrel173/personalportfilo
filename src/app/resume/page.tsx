@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const h2 =
-  "border-b border-[#d5d8e2] pb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4c3fc4]";
+  "border-b border-[#d5d8e2] pb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111111]";
 
 export default function ResumePage() {
   const r = RESUME;
@@ -48,7 +48,7 @@ export default function ResumePage() {
         >
           <header>
             <h2 className="font-display text-4xl font-bold tracking-tight text-[#14161f]">{r.name}</h2>
-            <p className="mt-1 text-lg text-[#4c3fc4]">{r.title}</p>
+            <p className="mt-1 text-lg text-[#111111]">{r.title}</p>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#4a5063]">
               {r.contact.map((c) => (
                 <li key={c.label}>

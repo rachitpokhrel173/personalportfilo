@@ -13,12 +13,6 @@ const inter = localFont({
   weight: "100 900",
   display: "swap",
 });
-const bricolage = localFont({
-  src: "../fonts/bricolage-grotesque-latin-wght-normal.woff2",
-  variable: "--font-bricolage",
-  weight: "200 800",
-  display: "swap",
-});
 const jetbrains = localFont({
   src: "../fonts/jetbrains-mono-latin-wght-normal.woff2",
   variable: "--font-jetbrains",
@@ -49,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
@@ -58,12 +52,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-dvh bg-bg text-text">
+      <body className="min-h-dvh text-text">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent-strong focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:text-black"
         >
           Skip to content
         </a>

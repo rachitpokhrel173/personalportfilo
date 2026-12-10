@@ -14,7 +14,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const project = getProject(slug);
   const name = project?.name ?? "Project";
-  const tint = project?.tint ?? "#6a58e8";
+
 
   return new ImageResponse(
     (
@@ -26,23 +26,23 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: `linear-gradient(135deg, #05070d 0%, #0b1530 55%, ${tint} 140%)`,
-          color: "#f3f5fb",
+          background: "radial-gradient(ellipse 80% 70% at 70% 40%, #1c1c1c 0%, #000000 70%)",
+          color: "#ffffff",
         }}
       >
-        <div style={{ display: "flex", fontSize: 26, color: "#b9b0ff", letterSpacing: 4, textTransform: "uppercase" }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#a0a0a0", letterSpacing: 4, textTransform: "uppercase" }}>
           Case study
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 30, color: "#a3abc2" }}>{project?.category ?? ""}</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#a0a0a0" }}>{project?.category ?? ""}</div>
           <div style={{ display: "flex", fontSize: 84, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05, marginTop: 14 }}>{name}</div>
           {project && (
-            <div style={{ display: "flex", fontSize: 28, color: "#a3abc2", marginTop: 24 }}>
+            <div style={{ display: "flex", fontSize: 28, color: "#a0a0a0", marginTop: 24 }}>
               {[STATUS_LABEL[project.status], project.stack.slice(0, 4).join(" · ")].join("  ·  ")}
             </div>
           )}
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#f3f5fb" }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#ffffff" }}>
           {`${PROFILE.name} · ${PROFILE.title}`}
         </div>
       </div>

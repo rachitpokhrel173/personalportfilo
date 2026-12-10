@@ -78,3 +78,12 @@ Skills are derived from project stacks (`src/data/skills.ts`). Anything used onl
 | `nagarkot-home`, `nagarkot-admin`, `japanese-mastery-home`, `vyapar-dashboard`, `gpcrm-login`, `discovery-admin-dashboard`, `rizz-home` | From your screenshots (19 Oct 2026), converted to 1600px WebP. Nagarkot's phone number and the install popup were removed (blur and crop); the GP CRM support email is blurred. Originals are in `originals/new/`. Your 8th screenshot was a duplicate of the GP CRM sign-in page and isn't used. |
 | `nagarkot-mobile`, `japanese-mastery-mobile`, `rizz-mobile` | Captured from the live sites on 19 Oct 2026. |
 | Not available | No inside screenshots of Japanese Mastery, GP CRM (staff dashboard) or the Discovery admin portal beyond its dashboard; these need a sign-in. |
+
+## Home page redesign (Dec 2026)
+
+| Item | Status |
+| --- | --- |
+| Hero tagline "Building digital experiences through code, creativity and technology." | ✅ Supplied in the redesign brief; lives in `src/components/scenes/copy.ts` |
+| Mission select order (Discovery Pathway, Floral Roots & Decor, Nagarkot Network, Japanese Mastery, GP Pathway CRM, Vyapar ERP, RIZZ APP) | ✅ From the brief; set in `src/lib/missions.ts`. Other published projects appear as "Side missions" |
+| Journey timeline | ✅ Built only from `src/data/experience.ts`, `LANGUAGES` and Floral's confirmed handover date |
+| LinkedIn | ⏳ Not shown anywhere until `PROFILE.linkedin` is set in `src/data/profile.ts` |

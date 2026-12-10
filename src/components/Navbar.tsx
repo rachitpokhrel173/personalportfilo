@@ -20,7 +20,7 @@ function ResumeButton({ className = "" }: { className?: string }) {
     <a
       href={SITE.resumePdf}
       download={SITE.resumeFileName}
-      className={`inline-flex min-h-10 items-center gap-2 rounded-full border border-accent/50 px-4 py-2 text-sm font-medium text-text transition-colors hover:bg-accent/15 ${className}`}
+      className={`inline-flex min-h-10 items-center gap-2 border border-white/40 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-text transition-colors duration-300 hover:bg-white hover:text-black ${className}`}
     >
       <Download size={16} aria-hidden="true" />
       Resume
@@ -91,18 +91,18 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 print:hidden ${
-        scrolled || open ? "border-line bg-bg/90 backdrop-blur-md" : "border-transparent"
+        scrolled || open ? "border-line bg-black/80 backdrop-blur-md" : "border-transparent"
       }`}
     >
       <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between gap-6">
         <Link href="/" className="group flex items-center gap-3" aria-label={`${PROFILE.name}, home`}>
           <span
             aria-hidden="true"
-            className="grid size-9 place-items-center rounded-md border border-line-strong font-display text-sm font-bold tracking-tight transition-colors group-hover:border-accent/70"
+            className="grid size-9 place-items-center border border-white/40 text-xs font-extrabold tracking-tight transition-colors duration-300 group-hover:bg-white group-hover:text-black"
           >
             {PROFILE.initials}
           </span>
-          <span className="hidden font-display text-[15px] font-semibold tracking-tight sm:block">
+          <span className="hidden font-mono text-[11px] uppercase tracking-[0.28em] sm:block">
             {PROFILE.name}
           </span>
         </Link>
@@ -115,12 +115,12 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   aria-current={current ? (onHome ? "location" : "page") : undefined}
-                  className={`relative block px-3 py-2 text-sm transition-colors hover:text-text ${
+                  className={`relative block px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors duration-300 hover:text-text ${
                     current ? "text-text" : "text-muted"
                   }`}
                 >
                   {link.label}
-                  {current && <span aria-hidden="true" className="absolute inset-x-3 -bottom-px h-px bg-accent" />}
+                  {current && <span aria-hidden="true" className="absolute inset-x-3 -bottom-px h-px bg-white" />}
                 </Link>
               </li>
             );
@@ -137,7 +137,7 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="grid size-11 place-items-center rounded-md border border-line-strong text-text lg:hidden"
+          className="grid size-11 place-items-center border border-white/30 text-text lg:hidden"
         >
           {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
@@ -148,7 +148,7 @@ export function Navbar() {
         id="mobile-menu"
         ref={menuRef}
         hidden={!open}
-        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg px-5 pb-8 pt-2 lg:hidden"
+        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-black px-5 pb-8 pt-2 lg:hidden"
       >
         <ul className="flex flex-col">
           {NAV_LINKS.map((link) => (
@@ -156,7 +156,7 @@ export function Navbar() {
               <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center border-b border-line py-3 font-display text-xl text-text"
+                className="flex min-h-14 items-center border-b border-line py-3 text-2xl font-extrabold uppercase tracking-[-0.03em] text-text"
               >
                 {link.label}
               </Link>
@@ -166,7 +166,7 @@ export function Navbar() {
             <Link
               href="/resume"
               onClick={() => setOpen(false)}
-              className="flex min-h-12 items-center border-b border-line py-3 font-display text-xl text-text"
+              className="flex min-h-14 items-center border-b border-line py-3 text-2xl font-extrabold uppercase tracking-[-0.03em] text-text"
             >
               Resume
             </Link>

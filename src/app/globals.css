@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
-/* Design tokens. Dark only, by design: near-black base, deep navy surfaces,
-   restrained violet accent. Text colours meet WCAG AA on every surface below. */
+/* Design tokens. Strictly monochrome: black is the world, white is the interface.
+   Every text colour below meets WCAG AA on every surface it is used on. */
 :root {
-  --bg: #05070d;
-  --bg-raised: #0a0f1c;
-  --surface: #0e1527;
-  --surface-2: #131c33;
-  --navy: #0b1530;
-  --line: #1a2440;
-  --line-strong: #2a3759;
-  --accent: #8b7cf6;
-  --accent-soft: #b9b0ff;
-  --accent-strong: #6a58e8;
-  --text: #f3f5fb;
-  --muted: #a3abc2;
-  --subtle: #7f88a3;
-  --success: #6ee7b7;
-  --warning: #fcd34d;
+  --bg: #000000;
+  --bg-raised: #101010;
+  --surface: #141414;
+  --surface-2: #1b1b1b;
+  --navy: #0a0a0a;
+  --line: #292929;
+  --line-strong: #3d3d3d;
+  --accent: #ffffff;
+  --accent-soft: #e8e8e8;
+  --accent-strong: #ffffff;
+  --text: #ffffff;
+  --muted: #a0a0a0;
+  --subtle: #8a8a8a;
+  --success: #ffffff;
+  --warning: #a0a0a0;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -37,15 +38,15 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --font-sans: var(--font-inter);
-  --font-display: var(--font-bricolage);
+  --font-display: var(--font-inter);
   --font-mono: var(--font-jetbrains);
-  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-fade: fade 0.9s ease-out both;
+  --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade: fade 1.2s ease-out both;
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(18px);
     }
     to {
       opacity: 1;
@@ -64,13 +65,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 4.5rem;
   color-scheme: dark;
   background: var(--bg);
 }
 
 body {
-  background: var(--bg);
+  /* Transparent so the fixed 3D scene (z-index -10) shows through; <html> is black. */
   color: var(--text);
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -78,40 +79,53 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: #ffffff;
+  color: #000000;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-soft);
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
 @utility container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 76rem;
+  max-width: 80rem;
   padding-inline: 1.25rem;
   @variant sm {
     padding-inline: 2rem;
+  }
+  @variant lg {
+    padding-inline: 3rem;
   }
 }
 
 @utility eyebrow {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--accent-soft);
+  color: var(--muted);
 }
 
-/* Faint technical grid, faded out towards the edges. */
+/* Faint architectural grid, faded towards the edges. */
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%);
+}
+
+/* Large editorial headings. */
+@utility display-xl {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-transform: uppercase;
 }
 
 @supports (animation-timeline: view()) {
@@ -122,6 +136,124 @@ body {
       animation-range: entry 0% entry 35%;
     }
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Home page "world" (see src/components/world). The DOM is the source of truth;
+   the WebGL scene behind it is decoration. `data-world` is set on <html> only
+   while the 3D scene is actually running.
+   --------------------------------------------------------------------------- */
+
+/* Opening black screen. Pure CSS so it never depends on JavaScript. */
+.spawn-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: #000;
+  pointer-events: none;
+  animation: loader-out 0.7s var(--ease-out) 1.25s forwards;
+}
+.spawn-loader__bar {
+  display: block;
+  width: 9rem;
+  height: 1px;
+  background: #ffffff;
+  transform-origin: left;
+  animation: loader-bar 1.1s var(--ease-out) both;
+}
+@keyframes loader-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Hero title: visible in the 2D fallback, handed over to the laptop screen in 3D. */
+.hero-title {
+  transition: opacity 1.4s var(--ease-out);
+}
+html[data-world="on"] .hero-title {
+  opacity: 0;
+}
+
+/* Elements only needed when there is no 3D scene (e.g. project images on desktop). */
+@media (min-width: 1024px) {
+  html[data-world="on"] .world-2d-only {
+    display: none;
+  }
+}
+
+/* Gentle legibility scrim behind text that sits on top of the scene. */
+.scrim-left {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.86) 0%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
+}
+
+/* Words that GSAP reveals: each word is clipped by its wrapper. */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.split-word > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Skill panels are positioned in 3D by GSAP. */
+.skill-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 30%;
+}
+.skill-panel {
+  transform-style: preserve-3d;
+  transition:
+    border-color 0.4s ease,
+    background-color 0.4s ease;
+}
+
+.scroll-cue {
+  animation: scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Custom cursor: only for fine pointers, and only once the script has mounted it. */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text;
 }
 
 @media (prefers-reduced-motion: reduce) {

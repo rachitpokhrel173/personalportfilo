@@ -43,7 +43,7 @@ export default function ProjectsPage() {
                     tabIndex={-1}
                     aria-hidden="true"
                     className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-line"
-                    style={{ background: `linear-gradient(135deg, ${p.tint}66, var(--surface))` }}
+                    style={{ background: "linear-gradient(135deg, #1f1f1f, var(--surface))" }}
                   >
                     {cover ? (
                       <Image

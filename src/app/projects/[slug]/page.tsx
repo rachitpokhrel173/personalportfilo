@@ -186,7 +186,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <div
           className="overflow-hidden rounded-2xl border border-line p-4 sm:p-10"
           style={{
-            background: `radial-gradient(110% 90% at 0% 0%, ${project.tint}55, transparent 60%), linear-gradient(180deg, var(--surface), var(--bg-raised))`,
+            background: "radial-gradient(110% 90% at 0% 0%, rgb(255 255 255 / 0.08), transparent 60%), linear-gradient(180deg, var(--surface), var(--bg-raised))",
           }}
         >
           {cover ? (

@@ -12,7 +12,7 @@ type Status =
   | { state: "error"; message: string };
 
 const field =
-  "w-full rounded-lg border border-line bg-surface px-4 py-3 text-sm text-text placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400/70";
+  "w-full border-0 border-b border-line bg-transparent px-0 py-3 text-base text-text placeholder:text-subtle transition-colors focus:border-white focus:outline-none aria-[invalid=true]:border-white";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
@@ -56,11 +56,11 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-line bg-bg-raised p-6 sm:p-8"
+      className="border border-line bg-black/80 p-6 sm:p-10"
     >
-      <div className="space-y-5">
+      <div className="space-y-8">
         <div>
-          <label htmlFor="name" className="mb-2 block text-sm font-medium">
+          <label htmlFor="name" className="block font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
             Name
           </label>
           <input
@@ -74,14 +74,14 @@ export function ContactForm() {
             {...register("name")}
           />
           {errors.name && (
-            <p id="name-error" className="mt-1.5 text-xs text-red-300">
+            <p id="name-error" className="mt-2 text-xs text-white before:mr-2 before:content-['—']">
               {errors.name.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="email" className="mb-2 block text-sm font-medium">
+          <label htmlFor="email" className="block font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
             Email
           </label>
           <input
@@ -95,14 +95,14 @@ export function ContactForm() {
             {...register("email")}
           />
           {errors.email && (
-            <p id="email-error" className="mt-1.5 text-xs text-red-300">
+            <p id="email-error" className="mt-2 text-xs text-white before:mr-2 before:content-['—']">
               {errors.email.message}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="message" className="mb-2 block text-sm font-medium">
+          <label htmlFor="message" className="block font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
             Message
           </label>
           <textarea
@@ -115,7 +115,7 @@ export function ContactForm() {
             {...register("message")}
           />
           {errors.message && (
-            <p id="message-error" className="mt-1.5 text-xs text-red-300">
+            <p id="message-error" className="mt-2 text-xs text-white before:mr-2 before:content-['—']">
               {errors.message.message}
             </p>
           )}
@@ -137,7 +137,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-strong px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-70"
+        className="mt-10 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-white px-6 py-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-[#d4d4d4] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {isSubmitting ? (
           <>
@@ -156,14 +156,14 @@ export function ContactForm() {
         {status.state === "success" && (
           <p
             role="status"
-            className="flex items-start gap-2 text-emerald-300"
+            className="flex items-start gap-2 text-white"
           >
             <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
             Thanks! Your message is on its way. I&apos;ll reply soon.
           </p>
         )}
         {status.state === "error" && (
-          <p role="alert" className="text-red-300">
+          <p role="alert" className="text-white">
             {status.message}
           </p>
         )}

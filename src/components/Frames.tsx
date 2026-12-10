@@ -24,7 +24,7 @@ export function BrowserFrame({
 }) {
   return (
     <figure
-      className={`overflow-hidden rounded-xl border border-line-strong/80 bg-bg-raised shadow-[0_24px_60px_-28px_rgba(0,0,0,0.85)] ${className}`}
+      className={`overflow-hidden border border-line-strong/80 bg-bg-raised shadow-[0_24px_60px_-28px_rgba(0,0,0,0.85)] ${className}`}
     >
       <div className="flex h-8 items-center gap-3 border-b border-line bg-surface px-3" aria-hidden="true">
         <span className="flex gap-1.5">
@@ -68,7 +68,7 @@ export function PhoneFrame({
 }) {
   return (
     <figure
-      className={`overflow-hidden rounded-[1.4rem] border-[5px] border-[#1d2640] bg-bg-raised shadow-[0_24px_50px_-20px_rgba(0,0,0,0.9)] ${className}`}
+      className={`overflow-hidden rounded-[1.4rem] border-[5px] border-[#262626] bg-bg-raised shadow-[0_24px_50px_-20px_rgba(0,0,0,0.9)] ${className}`}
     >
       <div className="relative aspect-[9/17] bg-surface">
         <Image

@@ -17,11 +17,11 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "linear-gradient(135deg, #05070d 0%, #0b1530 60%, #1b1650 100%)",
-          color: "#f3f5fb",
+          background: "radial-gradient(ellipse 80% 70% at 70% 40%, #1c1c1c 0%, #000000 70%)",
+          color: "#ffffff",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 26, color: "#b9b0ff" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 26, color: "#ffffff" }}>
           <div
             style={{
               display: "flex",
@@ -29,9 +29,9 @@ export default function Image() {
               height: 56,
               alignItems: "center",
               justifyContent: "center",
-              border: "2px solid #2a3759",
+              border: "2px solid #3d3d3d",
               borderRadius: 10,
-              color: "#f3f5fb",
+              color: "#ffffff",
               fontSize: 22,
               fontWeight: 700,
             }}
@@ -42,8 +42,8 @@ export default function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 92, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{PROFILE.name}</div>
-          <div style={{ fontSize: 40, color: "#b9b0ff", marginTop: 18 }}>{PROFILE.title}</div>
-          <div style={{ display: "flex", fontSize: 28, color: "#a3abc2", marginTop: 28, maxWidth: 900, lineHeight: 1.35 }}>
+          <div style={{ fontSize: 40, color: "#ffffff", marginTop: 18 }}>{PROFILE.title}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#a0a0a0", marginTop: 28, maxWidth: 900, lineHeight: 1.35 }}>
             {`Business websites, admin systems and full-stack web applications. Based in ${PROFILE.location}.`}
           </div>
         </div>

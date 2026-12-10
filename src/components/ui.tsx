@@ -5,11 +5,11 @@ import type { ProjectStatus } from "@/types/content";
 import { STATUS_LABEL } from "@/lib/projects";
 
 const buttonBase =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200";
+  "inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300";
 
 export const buttonStyles = {
-  primary: `${buttonBase} bg-accent-strong text-white hover:bg-accent`,
-  secondary: `${buttonBase} border border-line-strong text-text hover:border-accent/70 hover:bg-surface`,
+  primary: `${buttonBase} bg-white text-black hover:bg-[#d4d4d4]`,
+  secondary: `${buttonBase} border border-line-strong text-text hover:border-white hover:bg-white/5`,
   ghost: `${buttonBase} px-3 text-muted hover:text-text`,
 } as const;
 
@@ -48,15 +48,15 @@ export function ButtonLink({
 }
 
 const statusTone: Record<ProjectStatus, string> = {
-  live: "bg-success",
-  completed: "bg-success",
-  "in-progress": "bg-warning",
+  live: "bg-white",
+  completed: "bg-white",
+  "in-progress": "border border-white bg-transparent",
   "not-deployed": "bg-subtle",
 };
 
 export function StatusBadge({ status, note }: { status: ProjectStatus; note?: string }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-bg/60 px-2.5 py-1 font-mono text-[11px] text-muted">
+    <span className="inline-flex items-center gap-2 border border-line bg-bg/60 px-2.5 py-1 font-mono text-[11px] text-muted">
       <span aria-hidden="true" className={`size-1.5 rounded-full ${statusTone[status]}`} />
       <span>
         <span className="text-text">{STATUS_LABEL[status]}</span>
@@ -68,7 +68,7 @@ export function StatusBadge({ status, note }: { status: ProjectStatus; note?: st
 
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <li className="rounded-md border border-line px-2 py-1 font-mono text-[11px] leading-none text-muted">
+    <li className="border border-line px-2 py-1 font-mono text-[11px] leading-none text-muted">
       {children}
     </li>
   );
